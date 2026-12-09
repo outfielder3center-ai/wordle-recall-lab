@@ -1,4 +1,4 @@
-const CACHE='wordle-recall-lab-v3.1.0';
+const CACHE='wordle-recall-lab-v4.1.0';
 const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(x=>new Request(x,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('wordle-recall-lab-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
